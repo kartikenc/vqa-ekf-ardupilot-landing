@@ -99,4 +99,4 @@ Please cite the article and the archived release, https://doi.org/10.5281/zenodo
 Code: MIT licence (`LICENSE`). Data, workbooks and figures: CC BY 4.0 (`DATA_LICENSE.md`).
 
 Funding: REVA University seed funding, Ref. REVA/IRoC-U/2026/DAC-001.
-Contact: Kartik E. Cholachgudda, REVA University, Bengaluru — kartikenc@gmail.com
+Contact: Kartik E. Cholachgudda, REVA University, Bengaluru (kartikenc@gmail.com)
