@@ -14,7 +14,7 @@ the return step is excluded from all step measures (it is the pre-specified over
 
 Usage: maneuver_analysis.py --e1 RESULTS_E1 --e3 RESULTS_E3 --e1-logs vqa_paper_E1 --e3-logs vqa_paper_E3 --out DIR
 (RESULTS_* are frozen analyzer folders with per_sortie.csv, bin_match.csv and _bin_cache/.)
-Writes maneuver_per_sortie_E1/E3.csv, maneuver_numbers.json, reliability.json and Fig9.pdf/.png.
+Writes maneuver_per_sortie_E1/E3.csv, maneuver_numbers.json, reliability.json and Fig10.pdf/.png.
 """
 import argparse, glob, json, math, os, sys
 import numpy as np, pandas as pd
@@ -139,7 +139,7 @@ def campaign(results, logs):
     return df, {a: np.vstack(v) for a, v in curves.items() if v}
 
 
-def fig9(res, curves, out):
+def fig10(res, curves, out):
     FG.style()
     fig, axes = FG.plt.subplots(2, 2, figsize=(FG.TW, 4.3), gridspec_kw=dict(wspace=0.32, hspace=0.42))
     for ax, exp, k in ((axes[0, 0], 'E1', 'a'), (axes[0, 1], 'E3', 'b')):
@@ -178,7 +178,7 @@ def fig9(res, curves, out):
     hb = [FG.Patch(facecolor='white', edgecolor=FG.INK, label='E1: optical flow fused (open box)'),
           FG.Patch(facecolor='#9fb7a9', edgecolor=FG.INK, label='E3: vision only (filled box)')]
     fig.legend(handles=hb, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.095))
-    FG.save(fig, out, 9)
+    FG.save(fig, out, 10)
 
 
 def summarise(df):
@@ -222,7 +222,7 @@ def main():
                     'rangefinder_zero_readings': int(df.rng_zero_readings.sum())}
     json.dump(nums, open(os.path.join(a.out, 'maneuver_numbers.json'), 'w'), indent=1, default=float)
     json.dump(rel, open(os.path.join(a.out, 'reliability.json'), 'w'), indent=1, default=float)
-    fig9(res, curves, a.out)
+    fig10(res, curves, a.out)
     for exp in nums:
         print('==', exp, json.dumps(rel[exp]))
         for mt, row in nums[exp].items():

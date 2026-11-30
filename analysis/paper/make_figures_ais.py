@@ -1,5 +1,5 @@
-"""Data figures of the article (Figs. 2-8 and 10-12; Fig. 1 is the TikZ system diagram and Fig. 9 is made by
-maneuver_analysis.py), in the journal's figure style.
+"""Data figures of the article (Figs. 3-9 and 11-13; Fig. 1 is the TikZ system diagram, Fig. 2 the photographs made by
+make_fig2_photos.py and Fig. 10 is made by maneuver_analysis.py), in the journal's figure style.
 
 Reads only frozen outputs and the released logs:
   --e1 / --e3       frozen analyzer folders (per_sortie.csv, bin_match.csv, _bin_cache/ written by the analyzer)
@@ -94,7 +94,7 @@ def frames(logs, sid):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def fig2_sortie(per3, logs3, out):
+def fig4_sortie(per3, logs3, out):
     """Representative E3 sortie of arm B: the one whose touchdown error is the arm median."""
     b = per3[per3['mode'] == 'adaptive'].copy()
     b['dev'] = (b.td_radial_cm - b.td_radial_cm.median()).abs()
@@ -144,7 +144,7 @@ def fig2_sortie(per3, logs3, out):
     fig.align_ylabels(ax)
     for k, a_ in zip('abcd', ax):
         letter(a_, k, x=-0.155, y=0.86)
-    save(fig, out, 3)
+    save(fig, out, 4)
     return sid
 
 
@@ -189,11 +189,11 @@ def fig3_model(per1, per3, logs1, logs3, out):
     cb = fig.colorbar(hb, ax=a2, pad=0.02, fraction=0.06)
     cb.set_label('Frames (log)', fontsize=7); cb.ax.tick_params(labelsize=6.5)
     letter(a1, 'a', x=-0.2); letter(a2, 'b', x=-0.24)
-    save(fig, out, 2)
+    save(fig, out, 3)
     return len(T), float(np.percentile(T, 99)), float(np.median(Lv)), float(np.percentile(Lv, 5)), float(np.percentile(Lv, 95))
 
 
-def fig4_floor(per1, per3, out):
+def fig5_floor(per1, per3, out):
     fig, ax = plt.subplots(figsize=(TW, 2.5))
     x = 0; ticks, labels = [], []
     for exp, d in (('E1: optical flow fused', per1), ('E3: vision only', per3)):
@@ -219,10 +219,10 @@ def fig4_floor(per1, per3, out):
     ax.set_xticks(ticks); ax.set_xticklabels(labels)
     ax.set_ylabel(r'$\sigma$ used by EKF3 (cm)')
     fig.legend(loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.1))
-    save(fig, out, 4)
+    save(fig, out, 5)
 
 
-def fig5_manip(pts1, pts3, out):
+def fig6_manip(pts1, pts3, out):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.3), sharey=True, gridspec_kw=dict(wspace=0.08))
     rng = np.random.default_rng(0)
     for ax, pts, k in ((axes[0], pts1, 'a'), (axes[1], pts3, 'b')):
@@ -240,10 +240,10 @@ def fig5_manip(pts1, pts3, out):
     axes[1].text(24.5, 0.93, 'EKF3 floor', ha='right', va='top', fontsize=7, color=INK2)
     h = [Line2D([], [], ls='none', marker=MK[m], ms=4, color=COL[m], label=LAB[m]) for m in ARMS]
     fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.17))
-    save(fig, out, 5)
+    save(fig, out, 6)
 
 
-def fig6_ecdf(per1, per3, out):
+def fig7_ecdf(per1, per3, out):
     fig, axes = plt.subplots(2, 2, figsize=(TW, 4.0), sharey=True, gridspec_kw=dict(hspace=0.42, wspace=0.08))
     panels = [(per1, 'td_radial_cm', 'a', 'camera point'), (per1, 'td_radial_corr_cm', 'b', 'controlled point'),
               (per3, 'td_radial_cm', 'c', 'camera point'), (per3, 'td_radial_corr_cm', 'd', 'controlled point')]
@@ -261,10 +261,10 @@ def fig6_ecdf(per1, per3, out):
         ax.set_ylabel('Fraction of sorties')
     h = [Line2D([], [], ls=LS[m], marker=MK[m], ms=3.5, color=COL[m], label=LAB[m]) for m in ARMS]
     fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.05))
-    save(fig, out, 6)
+    save(fig, out, 7)
 
 
-def fig7_scatter(per3, out):
+def fig8_scatter(per3, out):
     fig, axes = plt.subplots(1, 3, figsize=(TW, 2.05), sharey=True, gridspec_kw=dict(wspace=0.08))
     lim = 12
     for ax, m, k in zip(axes, ARMS, 'abc'):
@@ -287,10 +287,10 @@ def fig7_scatter(per3, out):
          Line2D([], [], ls='none', marker='x', ms=5, color=INK, label='arm centroid'),
          Line2D([], [], ls='--', color=INK2, label='median distance to centroid')]
     fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.16))
-    save(fig, out, 7)
+    save(fig, out, 8)
 
 
-def fig8_decomp(per1, per3, out):
+def fig9_decomp(per1, per3, out):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.5), sharey=True, gridspec_kw=dict(width_ratios=[3, 4], wspace=0.06))
     for ax, d, metrics, k in (
             (axes[0], per1, [('lastfix_radial_pad_cm', 'Last-fix\nerror'), ('blind_drift_cm', 'Blind\ndrift'),
@@ -310,10 +310,10 @@ def fig8_decomp(per1, per3, out):
     axes[0].set_ylabel('cm (median and IQR)')
     h = [Patch(facecolor=COL[m], hatch=HATCH[m], edgecolor='white', label=LAB[m]) for m in ARMS]
     fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.14))
-    save(fig, out, 8)
+    save(fig, out, 9)
 
 
-def fig10_nis(nis1, nis3, per1, per3, out):
+def fig11_nis(nis1, nis3, per1, per3, out):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.35), sharey=True, gridspec_kw=dict(wspace=0.08))
     xs = np.logspace(-4, np.log10(30), 400)
     for ax, nis, per, k in ((axes[0], nis1, per1, 'a'), (axes[1], nis3, per3, 'b')):
@@ -330,10 +330,10 @@ def fig10_nis(nis1, nis3, per1, per3, out):
     h = [Line2D([], [], color=COL[m], ls=LS[m], label=LAB[m]) for m in ARMS] + \
         [Line2D([], [], color=INK, ls=(0, (1, 1)), label=r'$\chi^2_2$ (consistent filter)')]
     fig.legend(handles=h, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.24), fontsize=7)
-    save(fig, out, 10)
+    save(fig, out, 11)
 
 
-def fig11_flow(per1, per3, out):
+def fig12_flow(per1, per3, out):
     fig, axes = plt.subplots(1, 3, figsize=(TW, 2.3), gridspec_kw=dict(wspace=0.38))
     rng = np.random.default_rng(1)
     for ax, (col, lab), k in zip(axes, (('td_radial_cm', 'Touchdown error (cm)'), ('blind_drift_cm', 'Blind-descent drift (cm)'),
@@ -358,10 +358,10 @@ def fig11_flow(per1, per3, out):
     h = [Patch(facecolor='white', edgecolor=INK, label='E1: optical flow fused (open box)'),
          Patch(facecolor='#9fb7a9', edgecolor=INK, label='E3: vision only (filled box)')]
     fig.legend(handles=h, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.12))
-    save(fig, out, 11)
+    save(fig, out, 12)
 
 
-def fig12_glare(per1, per3, out):
+def fig13_glare(per1, per3, out):
     fig, axes = plt.subplots(1, 2, figsize=(TW, 2.3), sharey=True, gridspec_kw=dict(wspace=0.12))
     for ax, d, k in ((axes[0], per1, 'a'), (axes[1], per3, 'b')):
         t = pd.to_datetime(d.date_time, unit='s') + pd.Timedelta(hours=5.5)
@@ -387,7 +387,7 @@ def fig12_glare(per1, per3, out):
     axes[0].set_ylabel('Frames accepted in manoeuvre (%)')
     h = [Line2D([], [], ls='none', marker=MK[m], ms=4.5, color=COL[m], label=LAB[m]) for m in ARMS]
     fig.legend(handles=h, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.17))
-    save(fig, out, 12)
+    save(fig, out, 13)
 
 
 def main():
@@ -398,19 +398,19 @@ def main():
     style()
     per1, per3 = load_per(a.e1), load_per(a.e3)
     info = {}
-    info['fig2_sortie'] = fig2_sortie(per3, a.e3_logs, a.out)
+    info['fig4_sortie'] = fig4_sortie(per3, a.e3_logs, a.out)
     info['fig3_envelope'] = fig3_model(per1, per3, a.e1_logs, a.e3_logs, a.out)
-    fig4_floor(per1, per3, a.out)
+    fig5_floor(per1, per3, a.out)
     pts1, nis1 = bin_data(a.e1); pts3, nis3 = bin_data(a.e3)
     info['n_points'] = {k: [len(pts1[m]) for m in ARMS] for k in ('E1',)} | {'E3': [len(pts3[m]) for m in ARMS]}
     info['nis_n'] = {'E1': [len(nis1[m]) for m in ARMS], 'E3': [len(nis3[m]) for m in ARMS]}
-    fig5_manip(pts1, pts3, a.out)
-    fig6_ecdf(per1, per3, a.out)
-    fig7_scatter(per3, a.out)
-    fig8_decomp(per1, per3, a.out)
-    fig10_nis(nis1, nis3, per1, per3, a.out)
-    fig11_flow(per1, per3, a.out)
-    fig12_glare(per1, per3, a.out)
+    fig6_manip(pts1, pts3, a.out)
+    fig7_ecdf(per1, per3, a.out)
+    fig8_scatter(per3, a.out)
+    fig9_decomp(per1, per3, a.out)
+    fig11_nis(nis1, nis3, per1, per3, a.out)
+    fig12_flow(per1, per3, a.out)
+    fig13_glare(per1, per3, a.out)
     json.dump(info, open(os.path.join(a.out, 'figure_info.json'), 'w'), indent=1)
     print(json.dumps(info))
 
