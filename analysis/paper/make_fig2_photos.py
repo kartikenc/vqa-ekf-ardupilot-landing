@@ -69,6 +69,7 @@ def main():
         ax.text(0.0, 1.012, f'({k})', transform=ax.transAxes, fontsize=8.5,
                 fontweight='bold', va='bottom', ha='left')
         if k == 'a':
+            label(ax, 'Cube Orange+ flight\ncontroller (ArduPilot)', (782, 893), (110, 560))
             label(ax, 'RealSense D455', (1000 * s, 1075 * s), (1060 * s, 1290 * s))
             label(ax, 'ArUco marker', (860 * s, 1660 * s), (120 * s, 1880 * s))
         else:
